@@ -1,0 +1,9 @@
+.gradle/
+.idea/
+.kotlin/
+src/
+gradle/
+*.md
+*.bat
+gradlew
+build/libs/*-plain.jar
