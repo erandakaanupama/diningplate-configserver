@@ -2,11 +2,17 @@ spring:
   application:
     name: configserver
   profiles:
-    active: native
+    active: git
   cloud:
     config:
       server:
-        native:
-          search-locations: classpath:/config
+        git:
+          uri: https://github.com/erandakaanupama/diningplate-config.git
+          default-label: master
+          clone-on-start: true
+          force-pull: true
+          username: ${CONFIG_GIT_USERNAME:}
+          password: ${CONFIG_GIT_PASSWORD:}
+          timeout: 10
 server:
   port: 8090
